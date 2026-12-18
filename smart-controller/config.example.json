@@ -1,0 +1,19 @@
+{
+  "inbounds": [
+    {"type": "mixed", "tag": "local", "listen": "127.0.0.1", "listen_port": 1080}
+  ],
+  "outbounds": [
+    {
+      "type": "smart",
+      "tag": "auto",
+      "outbounds": ["a", "b"],
+      "sticky_ttl": "30s",
+      "controller_addr": "tcp://127.0.0.1:9909",
+      "fallback_outbound": "a",
+      "sample_rate": 1
+    },
+    {"type": "direct", "tag": "a"},
+    {"type": "direct", "tag": "b"}
+  ],
+  "route": {"final": "auto"}
+}

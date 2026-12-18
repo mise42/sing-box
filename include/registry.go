@@ -88,6 +88,7 @@ func OutboundRegistry() *outbound.Registry {
 	block.RegisterOutbound(registry)
 
 	group.RegisterSelector(registry)
+	group.RegisterSmart(registry)
 	group.RegisterURLTest(registry)
 
 	socks.RegisterOutbound(registry)

@@ -54,6 +54,7 @@ const (
 
 const (
 	TypeSelector = "selector"
+	TypeSmart    = "smart"
 	TypeURLTest  = "urltest"
 )
 
@@ -135,6 +136,8 @@ func ProxyDisplayName(proxyType string) string {
 		return "Cloudflared"
 	case TypeSelector:
 		return "Selector"
+	case TypeSmart:
+		return "Smart"
 	case TypeURLTest:
 		return "URLTest"
 	default:
