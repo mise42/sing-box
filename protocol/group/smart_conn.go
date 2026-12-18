@@ -11,6 +11,8 @@ import (
 )
 
 type smartEvent struct {
+	ID        string `json:"event_id"`
+	Decision  int64  `json:"decision_us"`
 	Target    string `json:"target"`
 	Site      string `json:"site"`
 	Network   string `json:"network"`
@@ -32,7 +34,11 @@ type smartMeasure struct {
 }
 
 func (s *Smart) measure(key smartKey, tag string, dst M.Socksaddr) *smartMeasure {
-	return &smartMeasure{events: s.events, event: smartEvent{Target: dst.AddrString(), Site: key.Site, Network: key.Network, Tag: tag}, start: time.Now()}
+	start := time.Now()
+	return &smartMeasure{
+		events: s.events, start: start,
+		event: smartEvent{Decision: start.UnixMicro(), Target: dst.AddrString(), Site: key.Site, Network: key.Network, Tag: tag},
+	}
 }
 
 func (m *smartMeasure) connected(err error) bool {

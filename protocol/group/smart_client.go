@@ -3,6 +3,7 @@ package group
 import (
 	"bufio"
 	"context"
+	"crypto/rand"
 	"encoding/json"
 	"net"
 	"time"
@@ -65,6 +66,7 @@ func (s *Smart) session(ctx context.Context, conn net.Conn) {
 		case <-done:
 			return
 		case event := <-s.events:
+			event.ID = rand.Text()
 			conn.SetWriteDeadline(time.Now().Add(2 * time.Second))
 			if encoder.Encode(event) != nil {
 				return

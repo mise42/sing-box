@@ -81,7 +81,7 @@ func TestSmartDisconnect(t *testing.T) {
 		m := s.measure(key, "a", M.Socksaddr{Fqdn: key.Site})
 		m.connected(io.ErrClosedPipe)
 		var event smartEvent
-		if err = json.NewDecoder(bufio.NewReader(peer)).Decode(&event); err != nil || event.Status != "dial_error" || event.Target != key.Site {
+		if err = json.NewDecoder(bufio.NewReader(peer)).Decode(&event); err != nil || event.Status != "dial_error" || event.Target != key.Site || event.ID == "" || event.Decision != m.start.UnixMicro() {
 			t.Fatal(event, err)
 		}
 		peer.Close()
